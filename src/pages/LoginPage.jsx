@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 const LoginPage = () => {
+    const { login } = useAuth();
     const [isSignUp, setIsSignUp] = useState(false);
-    const [role, setRole] = useState(null); // 'student' or 'coordinator'
-    const navigate = useNavigate();
 
     const handleAuth = (e) => {
         e.preventDefault();
-        // Logic for mock auth
+        login(role);
         navigate('/');
     };
 

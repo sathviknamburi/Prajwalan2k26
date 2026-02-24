@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,8 +19,10 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Events', path: '/events-calendar' },
-    { name: 'How It Works', path: '/how-it-works' },
-    { name: 'About', path: '/about' },
+    { name: 'My Events', path: '/my-events' },
+    { name: 'Calendar', path: '/calendar' },
+    { name: 'Insights', path: '/insights' },
+    { name: 'Profile', path: '/profile' },
   ];
 
   return (
@@ -50,13 +54,6 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <div className="h-6 w-[1px] bg-slate-700 mx-4"></div>
-            <button
-              onClick={() => navigate('/login')}
-              className="px-8 py-2.5 text-sm font-black uppercase tracking-widest text-white border border-white/20 hover:bg-white/10 rounded-xl transition-all duration-300 active:scale-95 shadow-lg shadow-indigo-500/10"
-            >
-              Login
-            </button>
           </div>
         </div>
       </div>
